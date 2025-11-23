@@ -48,7 +48,7 @@ export default function LoginScreen() {
         >
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <View style={styles.header}>
-                    <Text style={styles.title}>Welcome Back to BookMyService</Text>
+                    <Text style={styles.title}>Book My Service</Text>
                     <Text style={styles.subtitle}>Sign in to continue</Text>
                 </View>
 
