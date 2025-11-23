@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Alert, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/types';
@@ -15,12 +15,14 @@ export default function LoginScreen() {
     const [password, setPassword] = useState('');
     const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
+    // Validate the email and password
     const validate = () => {
         let valid = true;
+        let validEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const newErrors: { email?: string; password?: string } = {};
 
-        if (!email.includes('@')) {
-            newErrors.email = 'Email must contain "@"';
+        if (!validEmailRegex.test(email)) {
+            newErrors.email = 'Email must be a valid email address';
             valid = false;
         }
 
@@ -33,22 +35,20 @@ export default function LoginScreen() {
         return valid;
     };
 
+    // Validate the email, password and navigates to the main screen
     const handleLogin = () => {
         if (validate()) {
-            // Simulate API call
-            // In a real app, we would call an auth service here
             navigation.replace('Main');
         }
     };
 
     return (
         <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={styles.container}
         >
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <View style={styles.header}>
-                    <Text style={styles.title}>Welcome Back</Text>
+                    <Text style={styles.title}>Welcome Back to BookMyService</Text>
                     <Text style={styles.subtitle}>Sign in to continue</Text>
                 </View>
 

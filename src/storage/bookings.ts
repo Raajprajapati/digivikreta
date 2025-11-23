@@ -3,6 +3,7 @@ import { Booking } from '../types';
 
 const BOOKINGS_KEY = '@bookings';
 
+// Get the bookings from the local storage
 export const getBookings = async (): Promise<Booking[]> => {
     try {
         const jsonValue = await AsyncStorage.getItem(BOOKINGS_KEY);
@@ -13,6 +14,8 @@ export const getBookings = async (): Promise<Booking[]> => {
     }
 };
 
+
+// Save the bookings to the local storage
 export const saveBooking = async (booking: Booking): Promise<void> => {
     try {
         const existingBookings = await getBookings();
@@ -24,6 +27,7 @@ export const saveBooking = async (booking: Booking): Promise<void> => {
     }
 };
 
+// Delete the booking from the local storage
 export const deleteBooking = async (id: string): Promise<void> => {
     try {
         const existingBookings = await getBookings();

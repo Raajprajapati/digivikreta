@@ -25,6 +25,8 @@ export default function ServiceDetailsScreen() {
         );
     }
 
+
+    // Navigates to the booking form screen
     const handleBookPress = () => {
         navigation.navigate('BookingForm', {
             serviceId: service.id,

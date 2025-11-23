@@ -90,11 +90,7 @@ const styles = StyleSheet.create({
         marginBottom: SPACING.m,
         flexDirection: 'row',
         alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
+        boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.1)',
     },
     cardContent: {
         flex: 1,
@@ -107,7 +103,7 @@ const styles = StyleSheet.create({
         fontFamily: FONTS.bold,
     },
     dateTime: {
-        fontSize: 16,
+        fontSize: 14,
         color: COLORS.primary,
         marginBottom: SPACING.xs,
         fontFamily: FONTS.regular,

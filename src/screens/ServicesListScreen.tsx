@@ -7,6 +7,7 @@ import { SERVICES } from '../constants/data';
 import { Service } from '../types';
 import { COLORS, SPACING, FONTS } from '../constants/theme';
 import Input from '../components/Input';
+import { MaterialIcons } from '@expo/vector-icons';
 
 type ServicesListNavigationProp = StackNavigationProp<RootStackParamList, 'Main'>;
 
@@ -16,7 +17,13 @@ export default function ServicesListScreen() {
     const [filteredServices, setFilteredServices] = useState<Service[]>(SERVICES);
     const [refreshing, setRefreshing] = useState(false);
 
+
+    // Search functionality
     useEffect(() => {
+        if (searchQuery.trim() === '' || searchQuery.length <= 2) {
+            setFilteredServices(SERVICES);
+            return;
+        }
         const filtered = SERVICES.filter(service =>
             service.name.toLowerCase().includes(searchQuery.toLowerCase())
         );
@@ -31,17 +38,31 @@ export default function ServicesListScreen() {
         }, 1000);
     };
 
+
+    // Service card render function
     const renderItem = ({ item }: { item: Service }) => (
         <TouchableOpacity
             style={styles.card}
             onPress={() => navigation.navigate('ServiceDetails', { serviceId: item.id })}
         >
-            <View style={styles.cardHeader}>
-                <Text style={styles.serviceName}>{item.name}</Text>
-                <Text style={styles.price}>₹{item.price}</Text>
+            <View style={styles.cardTop}>
+                <View style={styles.cardHeader}>
+                    <Text style={styles.serviceName}>{item.name}</Text>
+                    <Text style={styles.price}>₹{item.price}</Text>
+                </View>
+                <View style={styles.cardFooter}>
+                    <Text style={styles.duration}>{item.duration}</Text>
+                </View>
             </View>
-            <View style={styles.cardFooter}>
-                <Text style={styles.duration}>{item.duration}</Text>
+            <View style={styles.cardBottom}>
+                <TouchableOpacity onPress={() => navigation.navigate('ServiceDetails', { serviceId: item.id })} style={[styles.cartButton, styles.viewButton]}>
+                    <MaterialIcons name="remove-red-eye" size={16} color={COLORS.primary} />
+                    <Text style={{ fontSize: 14, color: COLORS.primary }}>View Details</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('BookingForm', { serviceId: item.id, serviceName: item.name })} style={[styles.cartButton, styles.bookButton]}>
+                    <MaterialIcons name="done" size={16} color={COLORS.surface} />
+                    <Text style={{ fontSize: 14, color: COLORS.surface }}>Book Now</Text>
+                </TouchableOpacity>
             </View>
         </TouchableOpacity>
     );
@@ -85,7 +106,7 @@ const styles = StyleSheet.create({
         borderBottomColor: COLORS.border,
     },
     searchInput: {
-        marginBottom: 0, // Override default margin
+        marginBottom: 0,
     },
     listContent: {
         padding: SPACING.m,
@@ -93,13 +114,9 @@ const styles = StyleSheet.create({
     card: {
         backgroundColor: COLORS.surface,
         borderRadius: 12,
-        padding: SPACING.m,
+        padding: SPACING.s,
         marginBottom: SPACING.m,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
+        boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.1)',
     },
     cardHeader: {
         flexDirection: 'row',
@@ -138,5 +155,37 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: COLORS.textSecondary,
         fontFamily: FONTS.regular,
+    },
+    cardTop: {
+        marginBottom: SPACING.s,
+        padding: SPACING.s,
+    },
+    cardBottom: {
+        flex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        padding: SPACING.s,
+        gap: SPACING.m,
+        width: '100%',
+    },
+    cartButton: {
+        borderWidth: 1,
+        borderColor: COLORS.primary,
+        padding: SPACING.xs,
+        paddingHorizontal: SPACING.m,
+        borderRadius: 4,
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'row',
+        gap: 10
+    },
+    viewButton: {
+        borderColor: COLORS.primary,
+    },
+    bookButton: {
+        borderColor: COLORS.primary,
+        backgroundColor: COLORS.primary,
     },
 });

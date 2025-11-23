@@ -9,6 +9,7 @@ import Input from '../components/Input';
 import Button from '../components/Button';
 import { saveBooking } from '../storage/bookings';
 import { COLORS, SPACING, FONTS } from '../constants/theme';
+import "react-native-get-random-values";
 
 type BookingFormRouteProp = RouteProp<RootStackParamList, 'BookingForm'>;
 type BookingFormNavigationProp = StackNavigationProp<RootStackParamList, 'BookingForm'>;
